@@ -1,12 +1,11 @@
 #! /bin/sh
 
 picom &
-feh --bg-fill $HOME/Pictures/backgrounds/1r1kk9qi00961.png
+feh --bg-fill /usr/share/backgrounds/1r1kk9qi00961.png
 thunar --daemon &
 flameshot &
 nm-applet &
 mate-polkit &
-pgrep -x easyeffects > /dev/null || easyeffects --gapplication-service &
 
 if pgrep -x dunst > /dev/null; then
     dunstctl reload
@@ -47,10 +46,8 @@ bspc rule -a pavucontrol state=floating rectangle=800x600+0+0 center=on
 bspc rule -a Nm-connection-editor state=floating rectangle=800x600+0+0 center=on
 bspc rule -a flameshot state=floating rectangle=800x600+0+0 center=on
 bspc rule -a Nvidia-settings state=floating rectangle=800x600+0+0 center=on
-bspc rule -a io.github.celluloid_player.Celluloid state=floating rectangle=800x600+0+0 center=on
 bspc rule -a feh state=floating rectangle=800x600+0+0 center=on
 bspc rule -a openmw-launcher state=floating rectangle=800x600+0+0 center=on
 bspc rule -a KeePassXC state=floating rectangle=800x600+0+0 center=on
-bspc rule -a "Tor Browser" state=floating rectangle=1024x768+0+0 center=on
 
 ~/.config/polybar/launch.sh &
