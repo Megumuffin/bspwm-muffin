@@ -25,8 +25,8 @@ sudo apt-get update
 
 # ── Runtime dependencies ─────────────────────────────────
 info "Installing runtime dependencies..."
-install_packages git ufw vim curl xorg rofi feh dkms psmisc thunar wget picom \
-  polybar lightdm bspwm sxhkd steam flameshot alacritty steam lxappearance \
+install_packages git ufw vim curl xorg rofi feh dkms psmisc thunar picom \
+  polybar lightdm bspwm sxhkd flameshot alacritty steam lxappearance wget \
   thunar-archive-plugin slick-greeter build-essential linux-headers-amd64 \
   firefox-esr pavucontrol mate-polkit-bin network-manager xdg-user-dirs \
   network-manager-gnome pipewire-audio papirus-icon-theme keepassxc-minimal \
@@ -36,11 +36,9 @@ ok "Runtime dependencies installed."
 # ── Fonts ────────────────────────────────────────────────
 info "Installing fonts..."
 sudo mkdir -p "$FONT_DIR"
-if [[ -d "$REPO_DIR/config/polybar/fonts" ]]; then
-    sudo cp -r "$REPO_DIR/config/polybar/fonts/"* "$FONT_DIR/"
-    fc-cache -fv >/dev/null 2>&1
-    ok "Fonts installed."
-fi
+sudo cp -r "$REPO_DIR/config/polybar/fonts/"* "$FONT_DIR/"
+fc-cache -fv >/dev/null 2>&1
+ok "Fonts installed."
 
 # ── Wallpapers + themes ──────────────────────────────────    
 info "Installing wallpapers..."
@@ -60,15 +58,11 @@ if [[ -f /usr/sbin/lightdm ]] || command -v lightdm &>/dev/null; then
 fi
 
 # ── UFW ──────────────────────────────────────────────────
-if sudo ufw status | grep -qw "active"; then
-    ok "UFW is already active."
-else
-    info "Configuring UFW..."
-    sudo ufw default deny incoming
-    sudo ufw default allow outgoing
-    sudo ufw --force enable
-    ok "UFW deployed."
-fi
+info "Configuring UFW..."
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw --force enable
+ok "UFW deployed."
 
 # ── Nvidia ───────────────────────────────────────────────
 info "Installing Nvidia drivers..."
@@ -94,13 +88,8 @@ sudo update-grub
 info "Installing config directories..."
 command -v xdg-user-dirs-update &>/dev/null && xdg-user-dirs-update
 mkdir -p "$CFG_DIR"
-for dir in config/*/; do
-    dst="${CFG_DIR}/$(basename "$dir")";
-    if [[ -L "$dst" ]]; then
-      rm -f "$dst"
-    fi
-    cp -rfL --remove-destination "$dir" "$dst";
-done
+cp -r "$REPO_DIR/config/." "$CFG_DIR"
+ok "Configurations deployed."
 
 # ── RinCat wifi driver ───────────────────────────────────
 info "Installing RinCat Wifi Driver"
