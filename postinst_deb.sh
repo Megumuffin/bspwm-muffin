@@ -30,7 +30,7 @@ install_packages git ufw vim curl xorg rofi feh dkms psmisc thunar picom \
   thunar-archive-plugin slick-greeter build-essential linux-headers-amd64 \
   firefox-esr pavucontrol mate-polkit-bin network-manager xdg-user-dirs \
   network-manager-gnome pipewire-audio papirus-icon-theme keepassxc-minimal \
-  fonts-noto-color-emoji fonts-material-design-icons-iconfont
+  fonts-noto-color-emoji fonts-material-design-icons-iconfont qt5ct qt6ct
 ok "Runtime dependencies installed."
 
 # ── Fonts ────────────────────────────────────────────────
@@ -88,7 +88,8 @@ sudo update-grub
 info "Installing config directories..."
 command -v xdg-user-dirs-update &>/dev/null && xdg-user-dirs-update
 mkdir -p "$CFG_DIR"
-cp -r "$REPO_DIR/config/." "$CFG_DIR"
+cp -a "$REPO_DIR/config/." "$CFG_DIR"
+echo "export QT_QPA_PLATFORMTHEME=qt5ct" >> "$HOME/.profile" 
 ok "Configurations deployed."
 
 # ── RinCat wifi driver ───────────────────────────────────
