@@ -1,0 +1,11 @@
+[global]
+    frame_color = "#2e3440"
+    separator_color = frame
+    font = MesloLGS Nerd Font Mono 10
+    transparency = 15
+    icon_position = off
+
+[urgency_normal]
+    background = "#2e3440"
+    foreground = "#d8dee9"
+    timeout = 4
