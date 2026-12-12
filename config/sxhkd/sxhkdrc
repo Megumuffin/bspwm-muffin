@@ -29,16 +29,16 @@ super + l
 	~/.config/rofi/powermenu.sh
 
 # make sxhkd reload its configuration files:
-super + Escape
-	pkill -USR1 -x sxhkd
+super + shift + r
+	pkill -USR1 -x sxhkd; bspc wm -r
 
 #
 # bspwm hotkeys
 #
 
 # quit/restart bspwm
-super + shift + {e,r}
-	bspc {quit,wm -r; ~/.config/polybar/launch.sh}
+super + shift + e
+	bspc quit
 
 # close and kill
 super + {_,shift + }q

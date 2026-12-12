@@ -6,4 +6,4 @@ if pgrep -u $UID -x polybar >/dev/null 2>&1; then
     while pgrep -u $UID -x polybar >/dev/null; do sleep 0.2; done
 fi
 
-polybar main
+polybar main &
