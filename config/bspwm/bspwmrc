@@ -1,6 +1,11 @@
 #! /bin/sh
 
-feh --bg-fill "$HOME/Pictures/backgrounds/1r1kk9qi00961.png"
+xrandr --output HDMI-0 --primary --mode 1920x1080 --rotate normal \
+       --output DP-3   --mode 1920x1080 --rotate normal --right-of HDMI-0
+
+xset s off s noblank -dpms
+
+feh --bg-fill "$HOME/Pictures/backgrounds/1r1kk9qi00961.png" &
 
 pgrep -x thunar >/dev/null || thunar --daemon &
 pgrep -x flameshot >/dev/null || flameshot &
@@ -14,13 +19,6 @@ if pgrep -x dunst >/dev/null; then
 else
     dunst &
 fi
-
-xset s off
-xset s noblank
-xset -dpms
-
-xrandr --output HDMI-0 --primary --mode 1920x1080 --rotate normal \
-       --output DP-3   --mode 1920x1080 --rotate normal --right-of HDMI-0
 
 bspc monitor HDMI-0 -d 1 2 
 bspc monitor DP-3 -d 3 4
@@ -51,5 +49,6 @@ bspc rule -a feh state=floating rectangle=800x600+0+0 center=on
 bspc rule -a openmw-launcher state=floating rectangle=800x600+0+0 center=on
 bspc rule -a KeePassXC state=floating rectangle=800x600+0+0 center=on
 bspc rule -a "Tor Browser" state=floating rectangle=1024x768+0+0 center=on
+bspc rule -a Wireshark state=floating rectangle=800x600+0+0 center=on
 
-~/.config/polybar/launch.sh &
+"$HOME/.config/polybar/launch.sh" &
