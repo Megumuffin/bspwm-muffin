@@ -90,6 +90,7 @@ command -v xdg-user-dirs-update &>/dev/null && xdg-user-dirs-update
 mkdir -p "$CFG_DIR"
 cp -a "$REPO_DIR/config/." "$CFG_DIR"
 echo "export QT_QPA_PLATFORMTHEME=qt5ct" >> "$HOME/.profile" 
+echo "export QT_QPA_PLATFORMTHEME=qt6ct" >> "$HOME/.profile" 
 ok "Configurations deployed."
 
 # ── RinCat wifi driver ───────────────────────────────────
